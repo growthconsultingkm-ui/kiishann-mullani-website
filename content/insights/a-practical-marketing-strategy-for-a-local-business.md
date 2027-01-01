@@ -5,6 +5,7 @@ category: marketing-branding
 author: Kiishann Mullani
 date: 2026-11-22
 status: draft
+service: marketing-brand-strategy
 order: 8
 ---
 
@@ -33,7 +34,7 @@ Local customers are choosing someone they'll often meet in person, and trust car
 Many local businesses lose customers at the final step.
 
 - **Make booking or enquiring effortless.** Online booking, WhatsApp, a clear phone number — whatever your customers prefer.
-- **Respond fast.** A same-hour reply often wins the customer.
+- **Respond fast.** A prompt reply can win the customer.
 - **Offer a clear first step** — a consultation, a first visit, a trial class — that lowers the commitment.
 
 ## Choose one channel to build on
@@ -46,7 +47,7 @@ Beyond the basics, choose *one* channel to build consistently for six months rat
 
 ## Retention is marketing too
 
-For most local businesses, existing customers are the most valuable source of growth. A simple way to stay in touch — a WhatsApp broadcast list, an occasional email, a loyalty offer — often outperforms chasing new customers.
+For many local businesses, existing customers are a valuable source of growth. A simple way to stay in touch — a WhatsApp broadcast list, an occasional email, a loyalty offer — can be worth more than chasing new customers.
 
 ## A monthly rhythm
 
@@ -57,5 +58,3 @@ Keep it light and consistent:
 - **Quarterly:** step back and ask whether your message still matches what customers value most.
 
 Local marketing rewards consistency far more than cleverness. Show up reliably in the places nearby customers look, make it easy to trust and choose you, and the compounding effect over a year can be significant.
-
-*Draft — awaiting author review.*

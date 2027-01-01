@@ -5,6 +5,7 @@ category: marketing-branding
 author: Kiishann Mullani
 date: 2026-11-22
 status: draft
+service: marketing-brand-strategy
 order: 1
 ---
 
@@ -26,7 +27,7 @@ Sometimes the marketing is fine and the offer is the problem. It's priced awkwar
 
 ### 3. The wrong audience
 
-Broad targeting can feel safe — more people, more chances. In practice, trying to speak to everyone usually means speaking convincingly to no one. A smaller, sharper audience with a real need for what you sell will almost always outperform a large, lukewarm one.
+Broad targeting can feel safe — more people, more chances. In practice, trying to speak to everyone usually means speaking convincingly to no one. A smaller, sharper audience with a real need for what you sell can outperform a large, lukewarm one.
 
 ### 4. A leaky journey
 
@@ -54,5 +55,3 @@ To be fair, sometimes the problem genuinely is spend. If your message is clear, 
 ## What to do this week
 
 Take your current main campaign or channel and write down, in plain words, the one-sentence reason a customer should choose you. Then show it to three customers and ask whether it's true for them. Their answers will tell you more about your marketing problem than your budget report will.
-
-*Draft — awaiting author review.*

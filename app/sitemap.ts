@@ -1,26 +1,32 @@
 import type { MetadataRoute } from "next";
-import { getAllInsights } from "@/lib/insights";
-import { getSiteUrl } from "@/lib/site";
+import { site } from "@/site.config";
+import { getAllInsights, latestInsightDate } from "@/lib/insights";
+import { absoluteUrl, servicePath } from "@/lib/site";
+
+/**
+ * The date each page's own content last changed. Update a date only when you
+ * meaningfully change that page — never for every deploy.
+ */
+const pageUpdated = {
+  "/": "2027-01-01",
+  "/work-with-me": "2027-01-01",
+  "/about": "2027-01-01",
+  "/speaking-collaborations": "2026-11-22",
+  "/contact": "2027-01-01",
+  "/privacy": "2027-01-01",
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = getSiteUrl();
-  const now = new Date();
-  const pages = ["", "/work-with-me", "/about", "/insights", "/speaking-collaborations", "/contact", "/privacy"].map(
-    (path) => ({
-      url: `${base}${path}`,
-      lastModified: now,
-      changeFrequency: path === "/insights" ? ("weekly" as const) : ("monthly" as const),
-      priority: path === "" ? 1 : path === "/work-with-me" ? 0.9 : 0.7,
-    }),
+  const published = getAllInsights().filter((i) => i.status === "published");
+  const latest = latestInsightDate();
+
+  const pages: [string, string][] = Object.entries(pageUpdated).map(([path, date]) =>
+    // The homepage lists the newest articles, so publishing one changes it too.
+    [path, path === "/" && latest && latest > date ? latest : date],
   );
-  // Drafts are noindex, so only published articles go in the sitemap.
-  const articles = getAllInsights()
-    .filter((i) => i.status === "published")
-    .map((i) => ({
-      url: `${base}/insights/${i.slug}`,
-      lastModified: new Date(i.updated ?? i.date),
-      changeFrequency: "yearly" as const,
-      priority: 0.6,
-    }));
-  return [...pages, ...articles];
+  for (const s of site.services) pages.push([servicePath(s.slug), s.updated]);
+  if (latest) pages.push(["/insights", latest]);
+  for (const i of published) pages.push([`/insights/${i.slug}`, i.updated ?? i.date]);
+
+  return pages.map(([path, lastModified]) => ({ url: absoluteUrl(path).replace(/\/$/, ""), lastModified }));
 }

@@ -8,7 +8,7 @@ import { SectionLabel } from "@/components/SectionLabel";
 import architecture from "@/public/images/stock/architecture-diagonal.jpg";
 
 export const metadata = pageMetadata({
-  title: "Speaking & Collaborations",
+  title: "Speaking, Workshops and Collaborations",
   description:
     "Invite Kiishann Mullani to speak, run a workshop or join a podcast or panel on practical AI, marketing, consumer psychology and business growth.",
   path: "/speaking-collaborations",

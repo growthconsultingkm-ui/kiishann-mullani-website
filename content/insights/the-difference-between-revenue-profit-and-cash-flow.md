@@ -5,6 +5,7 @@ category: business-growth
 author: Kiishann Mullani
 date: 2026-11-22
 status: draft
+service: growth-advisory
 order: 7
 ---
 
@@ -42,7 +43,7 @@ But suppose:
 - The business pays its team and suppliers the 7 lakh over the next two months.
 - The client pays on 90-day terms.
 
-For three months, the business is 7 lakh *out of pocket* on a profitable project. If it wins two more projects like this at the same time, the cash gap triples — even as revenue and profit look better than ever. That's how growth itself can create a cash crunch.
+By the end of month two, the business is 7 lakh *out of pocket* on a profitable project, and it stays there until the client pays. If it wins two more projects like this at the same time, the cash gap triples — even as revenue and profit look better than ever. That's how growth itself can create a cash crunch.
 
 ## Questions every owner should be able to answer
 
@@ -66,4 +67,4 @@ You don't need to be an accountant to track these. A simple spreadsheet, reviewe
 
 Revenue is vanity if it doesn't turn into profit, and profit is fragile if it doesn't turn into cash. Watch all three, and you'll make calmer, better decisions about growth.
 
-*Draft — awaiting author review. Educational content only; not financial or accounting advice.*
+*Educational content only; not financial or accounting advice.*

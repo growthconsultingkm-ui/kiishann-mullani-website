@@ -2,6 +2,7 @@
 
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { enquiryTypes, type EnquiryType } from "@/site.config";
 
 type Props = {
@@ -47,12 +48,12 @@ export function ContactForm({ configured, fallbackUrl, fallbackLabel, email }: P
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [serverMessage, setServerMessage] = useState("");
-  const [startedAt, setStartedAt] = useState(0);
+  const startedAt = useRef(0);
   const summaryRef = useRef<HTMLDivElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setStartedAt(Date.now());
+    startedAt.current = performance.now();
     const t = new URLSearchParams(window.location.search).get("type");
     if (t && enquiryTypes.some((x) => x.value === t)) {
       setFields((f) => ({ ...f, type: t as EnquiryType }));
@@ -88,14 +89,14 @@ export function ContactForm({ configured, fallbackUrl, fallbackLabel, email }: P
         body: JSON.stringify({
           ...fields,
           website: String(form.get("website") ?? ""),
-          startedAt,
+          elapsedMs: Math.round(performance.now() - startedAt.current),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (res.ok && data.ok) {
         setStatus("success");
-        // Google Analytics key-event candidate: a successful enquiry.
-        (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", {
+        // Sent only after the server confirms delivery. Never add names, emails or message text here.
+        trackEvent("generate_lead", {
           form: "contact",
           enquiry_type: fields.type,
         });
@@ -116,7 +117,7 @@ export function ContactForm({ configured, fallbackUrl, fallbackLabel, email }: P
     return (
       <div ref={resultRef} tabIndex={-1} className="border border-ink/15 bg-white/70 p-8 md:p-10" role="status">
         <CheckCircle2 className="size-8 text-accent-deep" aria-hidden />
-        <h2 className="display-md mt-6">Thank you — your message is on its way.</h2>
+        <h2 className="display-md mt-6">Thank you. Your message has been sent.</h2>
         <p className="mt-4 max-w-lg text-ink/75">
           I read every enquiry personally and will reply to {fields.email} as soon as I can.
         </p>
@@ -140,7 +141,7 @@ export function ContactForm({ configured, fallbackUrl, fallbackLabel, email }: P
         >
           <AlertCircle className="mt-0.5 size-5 shrink-0 text-accent-deep" aria-hidden />
           <div className="text-[0.95rem] leading-relaxed text-ink/85">
-            <p className="font-medium text-ink">This form is awaiting setup and can't send messages yet.</p>
+            <p className="font-medium text-ink">This form is awaiting setup and can&apos;t send messages yet.</p>
             <p className="mt-1">
               {fallbackUrl ? (
                 <>

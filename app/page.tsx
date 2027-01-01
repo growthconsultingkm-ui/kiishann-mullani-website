@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { categories, site } from "@/site.config";
 import { getAllInsights } from "@/lib/insights";
 import { pageMetadata } from "@/lib/seo";
+import { servicePath } from "@/lib/site";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CtaBand } from "@/components/CtaBand";
 import { InsightCard } from "@/components/InsightCard";
@@ -11,10 +12,11 @@ import { Marquee } from "@/components/Marquee";
 import { NewsletterBlock } from "@/components/NewsletterBlock";
 import { Portrait } from "@/components/Portrait";
 import { SectionLabel } from "@/components/SectionLabel";
+import { TrustSection } from "@/components/TrustSection";
 import facade from "@/public/images/stock/facade-orange-shadow.jpg";
 
 export const metadata = pageMetadata({
-  title: `${site.name} — Growth strategist`,
+  title: site.homeTitle,
   description: site.metaDescription,
   path: "/",
   absoluteTitle: true,
@@ -51,6 +53,8 @@ const approach = [
 export default function HomePage() {
   const insights = getAllInsights();
   const [lead, ...others] = insights;
+  // Later sections move up one number while there are no published articles.
+  const after = (n: number) => `0${lead ? n : n - 1}`;
 
   return (
     <>
@@ -65,7 +69,7 @@ export default function HomePage() {
             <span className="flex items-center gap-3">
               <span className="text-accent-deep">(01)</span>
               <span aria-hidden className="h-px w-8 bg-current opacity-50" />
-              {site.role} — Marketing · AI · Business growth
+              {site.role} — Strategy · Marketing · AI
             </span>
             {site.location && <span className="hidden sm:inline">Based in {site.location}</span>}
           </div>
@@ -91,12 +95,19 @@ export default function HomePage() {
           <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12">
             <div className="flex flex-col justify-between gap-10 lg:col-span-5">
               <div>
-                <p className="max-w-[32ch] text-xl leading-snug text-ink/85 md:text-2xl">{site.heroSupport}</p>
+                <p className="max-w-[32ch] text-xl font-medium leading-snug md:text-2xl">{site.heroPlain}</p>
+                <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-ink/75">{site.heroSupport}</p>
                 <div className="mt-9 flex flex-wrap gap-3">
                   <ButtonLink href="/work-with-me">Work with me</ButtonLink>
-                  <ButtonLink href="/insights" variant="secondary">
-                    Explore insights
-                  </ButtonLink>
+                  {lead ? (
+                    <ButtonLink href="/insights" variant="secondary">
+                      Explore insights
+                    </ButtonLink>
+                  ) : (
+                    <ButtonLink href="/contact?type=growth" variant="secondary">
+                      Discuss a growth challenge
+                    </ButtonLink>
+                  )}
                 </div>
               </div>
               <p className="max-w-sm text-[0.95rem] leading-relaxed text-muted">
@@ -199,19 +210,25 @@ export default function HomePage() {
                 <div className="grid items-baseline gap-3 py-8 transition-colors duration-500 md:grid-cols-12 md:gap-8 md:py-10">
                   <span className="kicker text-accent-deep md:col-span-1">0{i + 1}</span>
                   <h3 className="display-md md:col-span-5">
-                    <Link
-                      href={`/insights?category=${c.slug}`}
-                      className="after:absolute after:inset-0 group-hover:text-accent-deep"
-                    >
-                      {c.name}
-                    </Link>
+                    {insights.some((i) => i.category === c.slug) ? (
+                      <Link
+                        href={`/insights?category=${c.slug}`}
+                        className="after:absolute after:inset-0 group-hover:text-accent-deep"
+                      >
+                        {c.name}
+                      </Link>
+                    ) : (
+                      c.name
+                    )}
                   </h3>
                   <p className="max-w-md text-ink/75 md:col-span-5">{c.description}</p>
-                  <ArrowUpRight
-                    aria-hidden
-                    strokeWidth={1.5}
-                    className="hidden size-7 justify-self-end text-ink/30 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent-deep md:col-span-1 md:block"
-                  />
+                  {insights.some((i) => i.category === c.slug) && (
+                    <ArrowUpRight
+                      aria-hidden
+                      strokeWidth={1.5}
+                      className="hidden size-7 justify-self-end text-ink/30 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent-deep md:col-span-1 md:block"
+                    />
+                  )}
                 </div>
               </li>
             ))}
@@ -256,7 +273,7 @@ export default function HomePage() {
         <div className="wrap py-24 md:py-32">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-3">
-              <SectionLabel index="05">How I help</SectionLabel>
+              <SectionLabel index={after(5)}>How I help</SectionLabel>
             </div>
             <div className="lg:col-span-9">
               <h2 id="help-title" className="display-lg max-w-[18ch]" data-reveal>
@@ -285,7 +302,7 @@ export default function HomePage() {
                   {s.forWho[0].toLowerCase()}
                 </p>
                 <Link
-                  href={`/work-with-me#${s.slug}`}
+                  href={servicePath(s.slug)}
                   className="mt-6 inline-flex items-center gap-2 font-medium after:absolute after:inset-0 group-hover:text-accent-deep"
                 >
                   Explore<span className="sr-only"> {s.name}</span>
@@ -309,7 +326,7 @@ export default function HomePage() {
         <div className="wrap py-24 md:py-32">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-3">
-              <SectionLabel index="06" tone="dark">
+              <SectionLabel index={after(6)} tone="dark">
                 Approach
               </SectionLabel>
             </div>
@@ -349,6 +366,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <TrustSection />
 
       <NewsletterBlock />
 

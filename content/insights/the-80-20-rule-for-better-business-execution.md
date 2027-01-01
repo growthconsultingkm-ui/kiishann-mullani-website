@@ -1,16 +1,17 @@
 ---
 title: "The 80/20 rule for better business execution"
-summary: "In most businesses, a small share of activities, customers and products drives most of the results. Finding that share — and acting on it — is one of the simplest ways to execute better."
+summary: "In many businesses, a small share of activities, customers and products drives most of the results. Finding that share — and acting on it — is one of the simplest ways to execute better."
 category: mindset-execution
 author: Kiishann Mullani
 date: 2026-11-22
 status: draft
+service: growth-advisory
 order: 10
 ---
 
 The 80/20 rule — also called the Pareto principle, after the economist Vilfredo Pareto — is the observation that a small share of causes often produces a large share of effects. The exact ratio is rarely 80 and 20, and it isn't a law of nature. But as a *thinking tool*, it's remarkably useful.
 
-In most businesses, a minority of customers generate most of the profit, a minority of products drive most of the sales, and a minority of activities produce most of the results. The rest consumes time, attention and money for comparatively little return.
+In many businesses, a minority of customers generate most of the profit, a minority of products drive most of the sales, and a minority of activities produce most of the results. The rest consumes time, attention and money for comparatively little return.
 
 ## Where to look
 
@@ -48,5 +49,3 @@ The 80/20 rule is a lens, not a verdict. Some low-revenue activities are strateg
 ## Try this today
 
 Write down every recurring activity in your working week. Mark the three that create the most value. Then ask: what would happen if I spent twice as much time on these — and what would I need to stop doing to make that possible?
-
-*Draft — awaiting author review.*

@@ -7,6 +7,7 @@ import { getContactDelivery } from "@/lib/site";
  * Contact form endpoint.
  * - Validates and sanitises everything on the server.
  * - Spam protection: honeypot field, minimum fill time, per-IP rate limit.
+ *   Blocked messages get an error, never a false "sent".
  * - Delivers through Gmail SMTP to the site's contact email (see
  *   getContactDelivery) once GMAIL_APP_PASSWORD is set. Otherwise it answers
  *   503 "not configured" — it never pretends a message was sent.
@@ -37,7 +38,11 @@ const clean = (v: unknown, max: number) =>
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
+  const ip =
+    req.headers.get("cf-connecting-ip") ||
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    req.headers.get("x-real-ip") ||
+    "unknown";
 
   if (rateLimited(ip)) {
     return NextResponse.json(
@@ -49,14 +54,25 @@ export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try {
     body = await req.json();
+    if (!body || typeof body !== "object") throw new Error("not an object");
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
 
-  // Honeypot and timing checks: quietly accept so bots learn nothing.
-  const startedAt = Number(body.startedAt ?? 0);
-  if (clean(body.website, 200) !== "" || !startedAt || Date.now() - startedAt < 3000) {
-    return NextResponse.json({ ok: true });
+  // Spam checks. A real person can occasionally trip these, so say plainly that nothing was sent.
+  if (clean(body.website, 200) !== "") {
+    return NextResponse.json(
+      { ok: false, error: "Your message was not sent because it looked automated. Please email me instead." },
+      { status: 400 },
+    );
+  }
+  // Time on the form is measured in the browser, so a wrong device clock doesn't matter.
+  const elapsedMs = Number(body.elapsedMs);
+  if (!Number.isFinite(elapsedMs) || elapsedMs < 3000) {
+    return NextResponse.json(
+      { ok: false, error: "That was very quick, so your message was not sent. Please wait a few seconds and try again." },
+      { status: 400 },
+    );
   }
 
   // Single-line fields: these reach email headers (Subject, Reply-To).
@@ -78,7 +94,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: `Please check: ${errors.join(", ")}.` }, { status: 422 });
   }
 
-  const { user, pass, to, configured } = getContactDelivery();
+  const { user, pass, to, host, port, configured } = getContactDelivery();
   if (!configured) {
     return NextResponse.json(
       {
@@ -104,10 +120,15 @@ export async function POST(req: Request) {
 
   try {
     const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 465,
-      secure: true,
+      host,
+      port,
+      secure: port === 465,
+      requireTLS: port !== 465 && host !== "127.0.0.1",
       auth: { user, pass },
+      // Fail quickly with a clear error if the host blocks outgoing mail.
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
       // No attachments or remote content are ever sent from this form.
       disableFileAccess: true,
       disableUrlAccess: true,
@@ -121,9 +142,11 @@ export async function POST(req: Request) {
       text,
     });
   } catch (err) {
-    console.error("Contact delivery error", err);
+    // Log the cause only — never the visitor's details.
+    const e = err as { code?: string; responseCode?: number };
+    console.error("Contact delivery error", e.code ?? "unknown", e.responseCode ?? "");
     return NextResponse.json(
-      { ok: false, error: "Your message couldn't be delivered. Please try again shortly." },
+      { ok: false, error: "Your message couldn't be delivered. Please try again shortly, or email me directly." },
       { status: 502 },
     );
   }

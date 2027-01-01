@@ -5,6 +5,7 @@ category: business-growth
 author: Kiishann Mullani
 date: 2026-11-22
 status: draft
+service: growth-strategy-sprint
 order: 4
 ---
 
@@ -59,4 +60,4 @@ Once you've found the constraint, the approach is straightforward, if not always
 
 Once a month, ask your team one question: *where is work waiting, and where are customers dropping out?* Write down the answer. Over time, you'll build an honest picture of where growth is really being held back — and you'll spend your energy where it counts.
 
-*Draft — awaiting author review. Source referenced: Eliyahu M. Goldratt, "The Goal" (1984).*
+*Source referenced: Eliyahu M. Goldratt, "The Goal" (1984).*

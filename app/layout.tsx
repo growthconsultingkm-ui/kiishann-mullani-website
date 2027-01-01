@@ -2,8 +2,9 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
-import { site } from "@/site.config";
-import { activeSocials, getSiteUrl } from "@/lib/site";
+import { navigation, site } from "@/site.config";
+import { hasInsights } from "@/lib/insights";
+import { absoluteUrl, activeSocials, getSiteUrl } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/RevealObserver";
@@ -45,7 +46,7 @@ const gscToken = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.name} — Growth strategist`,
+    default: site.homeTitle,
     template: `%s — ${site.name}`,
   },
   description: site.metaDescription,
@@ -57,12 +58,12 @@ export const metadata: Metadata = {
     locale: site.locale,
     url: "/",
     siteName: site.name,
-    title: `${site.name} — Growth strategist`,
+    title: site.homeTitle,
     description: site.metaDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Growth strategist`,
+    title: site.homeTitle,
     description: site.metaDescription,
   },
   robots: { index: true, follow: true },
@@ -75,7 +76,12 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-const personSchema = {
+const linkedIn = activeSocials.find((s) => s.label === "LinkedIn");
+
+// The Insights link appears once at least one article is published.
+const menu = navigation.filter((item) => item.href !== "/insights" || hasInsights());
+
+const siteSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -92,7 +98,19 @@ const personSchema = {
         "Consumer psychology",
         "Artificial intelligence for business",
       ],
-      ...(activeSocials.length ? { sameAs: activeSocials.map((s) => s.url) } : {}),
+      worksFor: { "@id": `${siteUrl}/#business` },
+      ...(linkedIn ? { sameAs: [linkedIn.url] } : {}),
+    },
+    {
+      // No street address is published, so this is an Organization rather than a LocalBusiness.
+      "@type": "Organization",
+      "@id": `${siteUrl}/#business`,
+      name: site.business.name,
+      url: siteUrl,
+      logo: absoluteUrl(site.business.logo),
+      email: site.contact.email,
+      areaServed: { "@type": "City", name: site.business.areaServed },
+      sameAs: [site.business.instagram],
     },
     {
       "@type": "WebSite",
@@ -100,7 +118,7 @@ const personSchema = {
       url: siteUrl,
       name: site.name,
       description: site.metaDescription,
-      publisher: { "@id": `${siteUrl}/#person` },
+      publisher: { "@id": `${siteUrl}/#business` },
       inLanguage: "en",
     },
   ],
@@ -125,11 +143,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <div className="scroll-progress" aria-hidden />
-        <Header />
+        <Header navigation={menu} />
         <main id="main">{children}</main>
-        <Footer />
+        <Footer navigation={menu} />
         <RevealObserver />
-        <JsonLd data={personSchema} />
+        <JsonLd data={siteSchema} />
         {loadAnalytics && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />

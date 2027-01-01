@@ -1,12 +1,12 @@
 # Kiishann Mullani — personal brand website
 
-The personal website for **Kiishann Mullani**, growth strategist. It's built to establish authority, grow an owned audience through the Insights library, and turn the right visitors into enquiries for KM Growth.
+The personal website for **Kiishann Mullani**, business growth consultant. It's built to establish authority, grow an owned audience through the Insights library, and turn the right visitors into enquiries for KM Growth.
 
 **Think better. Grow smarter. Build what matters.**
 
 - **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Markdown content collection · Lucide icons
-- **Pages:** Home · About · Work With Me · Insights (filterable, searchable library + article pages) · Speaking & Collaborations · Contact · Privacy · 404
-- **SEO:** unique titles/descriptions, canonical URLs, Open Graph + Twitter images (generated), `sitemap.xml`, `robots.txt`, JSON-LD (Person, WebSite, Article, BreadcrumbList, FAQPage)
+- **Pages:** Home · About · Work With Me (plus one page per service) · Insights (filterable, searchable library + article pages) · Speaking & Collaborations · Contact · Privacy · 404
+- **SEO:** unique titles/descriptions, canonical URLs, Open Graph + Twitter images (generated), `sitemap.xml`, `robots.txt`, JSON-LD (Person, Organization, WebSite, Service, Article, BreadcrumbList, FAQPage)
 
 ---
 
@@ -31,6 +31,8 @@ Open <http://localhost:3000> in your browser. Edits to files update the page aut
 | `npm run build` | Production build (also type-checks) |
 | `npm run start` | Serves the production build at http://localhost:3000 |
 | `npm run typecheck` | TypeScript check only |
+| `npm run lint` | Code linter |
+| `npm test` | After a build: checks the form, redirects, drafts, sitemap, links and page titles. Sends no real email |
 
 ---
 
@@ -41,10 +43,11 @@ Open <http://localhost:3000> in your browser. Edits to files update the page aut
 | Name, tagline, location, email, phone, booking link, social links | `site.config.ts` |
 | Photos | Put files in `public/images/`, then set `site.config.ts → photos` |
 | About page introduction / role history | `site.config.ts → about` |
-| Services (scope, duration, fee, what's included) | `site.config.ts → services` |
+| Services (one page each) | `site.config.ts → services` (change `updated` when you edit one) |
+| WhatsApp number and message | `site.config.ts → contact.whatsapp` |
+| Homepage photo and testimonials (hidden until filled) | `site.config.ts → trust` |
 | Show NuraFlow Digital or Kirvon | `site.config.ts → ventures` (set `show: true` and add a description) |
 | Enable the *Clarity & Direction Session* | `site.config.ts → claritySession.enabled` |
-| Hide all draft articles before launch | `site.config.ts → showDraftContent: false` |
 | Articles | `content/insights/*.md` (see below) |
 | Page copy | `app/<page>/page.tsx` |
 | Colours, fonts, spacing | `app/globals.css` (the `@theme` block) |
@@ -55,8 +58,11 @@ Open <http://localhost:3000> in your browser. Edits to files update the page aut
 
 1. Copy `content/insights/_TEMPLATE.md` and rename it — the file name becomes the URL (e.g. `pricing-for-growth.md` → `/insights/pricing-for-growth`).
 2. Fill in the frontmatter (title, summary, category, date) and write the article in Markdown.
-3. Keep `status: draft` while reviewing. Change it to `status: published` when it's ready.
-   - Drafts are labelled **Draft** on the site, marked `noindex`, and left out of the sitemap.
+3. Keep `status: draft` while reviewing. To publish, change it to `status: published` and set `date` to the real publish date. After a later meaningful edit, add `updated: YYYY-MM-DD`.
+   - Drafts show only with `npm run dev`. They are not on the live site at all.
+   - Published articles appear in Insights, on the homepage and in the sitemap automatically.
+   - The Insights menu link appears once at least one article is published.
+   - Optional `service:` links the article to a service page.
 4. For a video post, add `format: video` and `video: <YouTube URL>` — it embeds privacy-enhanced YouTube.
 
 Categories: `marketing-branding`, `ai-automation`, `business-growth`, `consumer-psychology`, `mindset-execution`.
@@ -91,6 +97,7 @@ Copy `.env.example` to `.env.local` for local use, and add the same variables in
 | `GMAIL_APP_PASSWORD` | **Required for the contact form.** 16-character Google App Password for the sending Gmail account (server-side only) |
 | `GMAIL_USER` | Optional. Gmail account that sends — defaults to `site.config.ts → contact.email` |
 | `CONTACT_TO_EMAIL` | Optional. Inbox for enquiries — defaults to the same Gmail address |
+| `SMTP_HOST`, `SMTP_PORT` | Optional. Only for a mail server other than Gmail |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional. Overrides the GA4 ID set in `site.config.ts → analytics` (already `G-VB2WTS2LCT`). |
 | `NEXT_PUBLIC_GSC_VERIFICATION` | Optional Google Search Console HTML-tag token |
 
@@ -119,12 +126,18 @@ Google Analytics 4 is connected: property **KM Growth** (Google account growthco
 
 - Tracking loads only in production builds, so local `npm run dev` and GoDaddy previews (which run in dev mode) don't count as visits.
 - Page views (including in-site navigation), scrolls and outbound clicks are measured automatically by GA4 enhanced measurement.
-- A successful contact-form enquiry sends a `generate_lead` event. In GA → Admin → Key events, mark `generate_lead` as a key event to track enquiries as conversions.
+- A delivered enquiry sends `generate_lead`; a WhatsApp button click sends `whatsapp_click`. Mark both as key events in GA → Admin. Never add names, emails or message text to an event.
 - To switch analytics off, set `gaMeasurementId: ""`. The Privacy page already names Google Analytics; consider adding a cookie-consent banner and review India's DPDP Act 2023 and the laws of other regions where you have visitors.
 
 ---
 
-## 4. Deploy (recommended: Vercel)
+### Sitemap dates
+
+Page dates are set by hand in `app/sitemap.ts`. Change a date only when that page's content meaningfully changes.
+
+## 4. Deploy
+
+The live site runs on GoDaddy Node.js Hosting, connected to the GitHub `main` branch: push, then **Update Preview**, check it, then **Publish to Live**. Environment variables are under **Manage Secrets**. To use Vercel instead:
 
 1. Create a GitHub repository and upload this folder (without `node_modules` and `.next`, which `.gitignore` already excludes).
 2. Go to <https://vercel.com>, choose **Add New → Project** and import the repository. Vercel detects Next.js automatically.

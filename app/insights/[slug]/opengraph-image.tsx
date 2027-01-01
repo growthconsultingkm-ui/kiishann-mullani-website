@@ -7,6 +7,8 @@ export const alt = `Article by ${site.name}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllInsights().map((i) => ({ slug: i.slug }));
 }

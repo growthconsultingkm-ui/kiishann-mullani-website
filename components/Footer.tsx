@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { navigation, site } from "@/site.config";
-import { activeSocials, visibleVentures } from "@/lib/site";
+import { site } from "@/site.config";
+import { activeSocials, servicePath, visibleVentures, whatsappUrl } from "@/lib/site";
 import { DevNote } from "./DevNote";
 import { KmMark } from "./KmMark";
+import { WhatsAppLink } from "./WhatsAppLink";
 
-export function Footer() {
+export function Footer({ navigation }: { navigation: readonly { label: string; href: string }[] }) {
   const year = new Date().getFullYear();
   return (
     <footer className="on-dark relative overflow-hidden bg-ink text-paper">
@@ -19,6 +20,13 @@ export function Footer() {
               </span>
             ))}
           </p>
+          {whatsappUrl && (
+            <WhatsAppLink
+              href={whatsappUrl}
+              placement="footer"
+              className="mt-8 border border-paper/40 text-paper hover:border-paper hover:bg-paper hover:text-ink"
+            />
+          )}
         </div>
 
         <nav aria-label="Footer" className="md:col-span-2 md:col-start-7">
@@ -33,6 +41,19 @@ export function Footer() {
               <li key={item.href}>
                 <Link href={item.href} className="link-underline text-paper/85 hover:text-paper">
                   {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Services" className="md:col-span-2">
+          <h2 className="kicker text-mist">Services</h2>
+          <ul className="mt-5 space-y-3">
+            {site.services.map((s) => (
+              <li key={s.slug}>
+                <Link href={servicePath(s.slug)} className="link-underline text-paper/85 hover:text-paper">
+                  {s.name}
                 </Link>
               </li>
             ))}

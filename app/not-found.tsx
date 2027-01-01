@@ -1,3 +1,4 @@
+import { hasInsights } from "@/lib/insights";
 import { ButtonLink } from "@/components/ButtonLink";
 
 export default function NotFound() {
@@ -10,8 +11,8 @@ export default function NotFound() {
       </p>
       <div className="mt-10 flex flex-wrap gap-3">
         <ButtonLink href="/">Back to home</ButtonLink>
-        <ButtonLink href="/insights" variant="secondary">
-          Explore insights
+        <ButtonLink href={hasInsights() ? "/insights" : "/work-with-me"} variant="secondary">
+          {hasInsights() ? "Explore insights" : "Work with me"}
         </ButtonLink>
       </div>
     </section>

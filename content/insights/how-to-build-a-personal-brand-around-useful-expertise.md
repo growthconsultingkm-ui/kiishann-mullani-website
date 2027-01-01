@@ -5,6 +5,7 @@ category: marketing-branding
 author: Kiishann Mullani
 date: 2026-11-22
 status: draft
+service: marketing-brand-strategy
 order: 9
 ---
 
@@ -50,5 +51,3 @@ Over time, a useful personal brand creates its own proof: people who quote your 
 ## The long game
 
 Personal brands built on usefulness compound slowly at first and then quickly. The work is simple to describe and hard to sustain: pick a focus, keep showing up, share real thinking, and let your reputation follow the value you create.
-
-*Draft — awaiting author review.*

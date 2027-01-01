@@ -18,6 +18,13 @@ export function absoluteUrl(path = "/"): string {
 
 export const activeSocials = site.socials.filter((s) => s.url.trim() !== "");
 
+/** wa.me link with the pre-filled message, or "" when no number is set. */
+export const whatsappUrl = site.contact.whatsapp
+  ? `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage)}`
+  : "";
+
+export const servicePath = (slug: string) => `/work-with-me/${slug}`;
+
 export const visibleVentures = site.ventures.filter((v) => v.show);
 
 /**
@@ -25,13 +32,16 @@ export const visibleVentures = site.ventures.filter((v) => v.show);
  * - GMAIL_USER: the Gmail account that sends (defaults to contact.email in site.config.ts).
  * - GMAIL_APP_PASSWORD: a 16-character Google App Password (needs 2-Step Verification).
  * - CONTACT_TO_EMAIL: optional inbox for enquiries (defaults to the same Gmail address).
+ * - SMTP_HOST / SMTP_PORT: optional, only for a mail server other than Gmail.
  */
 export function getContactDelivery() {
   const user = process.env.GMAIL_USER?.trim() || site.contact.email;
   // Google shows app passwords in groups of four; spaces are not part of the password.
   const pass = (process.env.GMAIL_APP_PASSWORD ?? "").replace(/\s+/g, "");
   const to = process.env.CONTACT_TO_EMAIL?.trim() || user;
-  return { user, pass, to, configured: Boolean(user && pass && to) };
+  const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
+  const port = Number(process.env.SMTP_PORT) || 465;
+  return { user, pass, to, host, port, configured: Boolean(user && pass && to) };
 }
 
 export const contactFormConfigured = getContactDelivery().configured;

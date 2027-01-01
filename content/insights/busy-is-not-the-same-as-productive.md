@@ -5,6 +5,7 @@ category: mindset-execution
 author: Kiishann Mullani
 date: 2026-11-22
 status: draft
+service: growth-advisory
 order: 5
 ---
 
@@ -50,5 +51,3 @@ Important work usually needs uninterrupted focus. Block it on your calendar like
 ## Start small
 
 Don't rebuild everything at once. This week, do two things: write down your three outcomes for the quarter, and schedule a thirty-minute weekly review in your calendar. Run that for a month. Then add protected focus time. Systems compound — but only if you keep using them.
-
-*Draft — awaiting author review.*

@@ -1,5 +1,6 @@
 import { site, type Photo } from "@/site.config";
 import { isDev } from "@/lib/site";
+import { hasInsights } from "@/lib/insights";
 import { pageMetadata } from "@/lib/seo";
 import { CtaBand } from "@/components/CtaBand";
 import { DevNote } from "@/components/DevNote";
@@ -8,9 +9,10 @@ import { Portrait } from "@/components/Portrait";
 import { SectionLabel } from "@/components/SectionLabel";
 
 export const metadata = pageMetadata({
-  title: "About",
+  title: "About Kiishann Mullani, Business Growth Consultant",
+  absoluteTitle: true,
   description:
-    "Kiishann Mullani works where marketing, business, technology and human behaviour meet — helping businesses grow with clearer strategy and stronger execution.",
+    "How Kiishann Mullani thinks about growth: where marketing, business, technology and human behaviour meet, and the five principles behind the work.",
   path: "/about",
 });
 
@@ -223,8 +225,12 @@ export default function AboutPage() {
 
       <CtaBand
         title="Start with the thinking, or start with a conversation."
-        text="Read how I approach marketing, AI and growth — or tell me about the challenge in front of your business."
-        secondary={{ label: "Explore insights", href: "/insights" }}
+        text="See how I work with businesses, or tell me about the challenge in front of yours."
+        secondary={
+          hasInsights()
+            ? { label: "Explore insights", href: "/insights" }
+            : { label: "See the services", href: "/work-with-me" }
+        }
       />
     </>
   );

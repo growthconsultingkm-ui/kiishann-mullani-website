@@ -15,14 +15,26 @@ export type Photo = { src: string; alt: string; width?: number; height?: number 
 export const site = {
   name: "Kiishann Mullani",
   firstName: "Kiishann",
-  role: "Growth strategist",
+  role: "Business growth consultant",
   tagline: "Think better. Grow smarter. Build what matters.",
   positioning:
-    "A growth strategist connecting business strategy, marketing, AI and human behaviour to help businesses grow and people move forward.",
+    "A business growth consultant connecting business strategy, marketing, AI and human behaviour to help businesses grow and people move forward.",
   heroSupport:
     "I connect marketing, business strategy, practical AI and human behaviour to help businesses grow and people move forward.",
+  /** Plain statement of who this is for, shown under the homepage headline. */
+  heroPlain: "I'm a business growth consultant helping small-business owners and founders in Mumbai.",
+  homeTitle: "Business Growth Consultant in Mumbai | Kiishann Mullani",
   metaDescription:
-    "Growth strategist Kiishann Mullani connects business strategy, marketing, practical AI and human behaviour to help businesses grow and people move forward.",
+    "Kiishann Mullani helps small-business owners and founders in Mumbai grow with clear strategy, better marketing and practical AI. Start with a conversation.",
+
+  /** The consultancy, used in structured data. */
+  business: {
+    name: "KM Growth Consulting",
+    logo: "/brand/km-growth-consulting-logo.png",
+    /** City served. */
+    areaServed: "Mumbai",
+    instagram: "https://www.instagram.com/km_growth_consultancy/",
+  },
 
   /** TO CONFIRM — shown as a small label in the hero and footer. Leave "" to hide. */
   location: "India",
@@ -30,6 +42,9 @@ export const site = {
 
   /** Contact details. Leave "" to hide. Never put private numbers here. */
   contact: {
+    /** WhatsApp number: country code + number, digits only. Publicly visible. Leave "" to hide the buttons. */
+    whatsapp: "917738286862",
+    whatsappMessage: "Hi Kiishann, I found you through kmgrowth.in and would like to talk about growing my business.",
     /** Public email shown on the Contact page, footer and contact-form notice. */
     email: "growthconsultingkm@gmail.com",
     /** TO CONFIRM — optional. */
@@ -46,8 +61,8 @@ export const site = {
 
   /** TO CONFIRM — social profiles. Links with an empty url are not rendered. */
   socials: [
-    { label: "LinkedIn", url: "" },
-    { label: "Instagram", url: "" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/kiishann-mullani/" },
+    { label: "Instagram", url: "https://www.instagram.com/km_growth_consultancy/" },
     { label: "YouTube", url: "" },
     { label: "X", url: "" },
   ],
@@ -75,13 +90,6 @@ export const site = {
   },
 
   /**
-   * Draft articles are labelled "Draft" on the site and marked noindex.
-   * Set to false before public launch to hide every article whose
-   * frontmatter still says `status: draft`.
-   */
-  showDraftContent: true,
-
-  /**
    * TO CONFIRM — authentic photographs only (never AI likenesses).
    * Put files in /public/images/ and reference them as "/images/filename.jpg".
    * When a src is empty, the site shows a branded panel instead.
@@ -94,6 +102,15 @@ export const site = {
     creator: { src: "", alt: "Kiishann Mullani speaking to camera" } as Photo,
     detail: { src: "", alt: "Notebook, laptop and camera on Kiishann's desk" } as Photo,
     monochrome: { src: "", alt: "Black-and-white portrait of Kiishann Mullani" } as Photo,
+  },
+
+  /**
+   * Homepage trust section. It stays hidden until there is a real photo or at least one real testimonial.
+   * Only add words a client actually wrote, with their permission to publish them.
+   */
+  trust: {
+    photo: { src: "", alt: "Kiishann Mullani" } as Photo,
+    testimonials: [] as { quote: string; name: string; role: string; business: string }[],
   },
 
   /**
@@ -145,8 +162,8 @@ export const site = {
   },
 
   /**
-   * Services. Keep descriptions enquiry-based. Fill `details` only once
-   * scope, timing and fees are final — empty values are not shown publicly.
+   * Services. Each one has its own page at /work-with-me/<slug>. Fees are deliberately not shown.
+   * `updated` is the date the page content last changed (used in the sitemap).
    */
   services: [
     {
@@ -168,7 +185,32 @@ export const site = {
       ],
       approach:
         "We look at the business as a whole — offer, customer, market, channels, numbers and team capacity — before recommending anything. The aim is a prioritised plan you can act on, not a deck of generic ideas.",
-      details: { duration: "", format: "", fee: "", deliverables: [] as string[] }, // TO CONFIRM
+      updated: "2027-01-01",
+      metaTitle: "Growth Strategy Sprint for Small-Business Owners",
+      metaDescription:
+        "A focused diagnostic and planning engagement that finds what is holding your business back and gives you a prioritised plan for what to do first.",
+      headline: "Find what's holding growth back, and what to do first.",
+      gets: [
+        "A diagnosis that covers your offer, customers, market, channels, numbers and team capacity",
+        "A prioritised plan you can act on, with an agreed order",
+        "Clearer positioning, so customers can see why you're different",
+        "A straightforward view of where AI would help, and where it wouldn't",
+      ],
+      timing: "There's no fixed length. The sprint runs for as long as your business needs, and timing is agreed in writing before work begins.",
+      faqs: [
+        {
+          q: "How long does a Growth Strategy Sprint take?",
+          a: "It depends on the business, so there's no fixed length. We agree the timing in writing before any work begins.",
+        },
+        {
+          q: "Will you carry out the plan for us?",
+          a: "Ongoing execution isn't part of the sprint. If you'd like support after it, that is scoped separately.",
+        },
+        {
+          q: "What if we've already tried several marketing activities?",
+          a: "That's a common reason to start here. The sprint looks at how those activities connect to your offer, customers and numbers, then puts the next steps in order.",
+        },
+      ],
       notIncluded: [
         "Guarantees of revenue, leads or growth",
         "Ongoing execution of the plan, unless separately scoped",
@@ -194,7 +236,32 @@ export const site = {
       ],
       approach:
         "A regular rhythm of review and decision-making. We revisit priorities, look at what the numbers and customers are saying, and decide what to build, stop or test next.",
-      details: { cadence: "", scope: "", availability: "", fee: "" }, // TO CONFIRM
+      updated: "2027-01-01",
+      metaTitle: "Growth Advisory for Founders and Business Owners",
+      metaDescription:
+        "Ongoing strategic support for business owners: a regular outside perspective, help with important decisions and steady accountability to your plan.",
+      headline: "A regular outside view on the decisions that shape growth.",
+      gets: [
+        "A regular review of your priorities, numbers and what customers are saying",
+        "An outside perspective before important growth decisions",
+        "Clear decisions on what to build, stop or test next",
+        "Accountability to the plan you've set",
+      ],
+      timing: "Advisory continues for as long as it's useful to you. How often we meet is agreed before we start.",
+      faqs: [
+        {
+          q: "How long does Growth Advisory last?",
+          a: "For as long as you need it. We agree how we'll work together in writing before starting.",
+        },
+        {
+          q: "Will you manage our team day to day?",
+          a: "No. Advisory helps you set direction and priorities. Managing the team stays with you.",
+        },
+        {
+          q: "Can you advise on legal, tax or investment questions?",
+          a: "No. Those need a qualified professional. Advisory covers growth, marketing and business priorities.",
+        },
+      ],
       notIncluded: [
         "Guarantees of revenue, leads or growth",
         "Day-to-day management of your team",
@@ -221,7 +288,33 @@ export const site = {
       ],
       approach:
         "Start with the customer and the decision they're making. From there: positioning, the core message, the proof behind it and the channels where it will be heard.",
-      details: { implementation: "", fee: "" }, // TO CONFIRM — e.g. whether implementation is included
+      updated: "2027-01-01",
+      metaTitle: "Marketing and Brand Strategy Consulting",
+      metaDescription:
+        "Clear positioning, audience, messaging and channel choices, so your marketing says something distinctive to the right people in the right places.",
+      headline: "Say something clear, to the right people, in the right places.",
+      gets: [
+        "A defined audience and the decision they're trying to make",
+        "Positioning that explains why customers should choose you",
+        "A core message and the proof behind it",
+        "Channel choices based on your customers rather than trends",
+        "A clear strategic brief to use before investing in creative or media",
+      ],
+      timing: "The work runs for as long as your brand needs it. Timing is agreed in writing before we begin.",
+      faqs: [
+        {
+          q: "Is implementation included?",
+          a: "Not by default. If you'd like help putting the strategy into practice, we scope that separately.",
+        },
+        {
+          q: "Should we do this before spending on ads or creative?",
+          a: "If your message, audience or positioning is unclear, yes. The strategy gives whoever creates the work a clear brief to follow.",
+        },
+        {
+          q: "How long does the work take?",
+          a: "It depends on how much needs to be decided. We agree the timing in writing before starting.",
+        },
+      ],
       notIncluded: ["Guaranteed campaign results", "Implementation, unless separately scoped"],
       cta: "Discuss brand strategy",
     },

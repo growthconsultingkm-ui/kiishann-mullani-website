@@ -3,12 +3,12 @@ import { pageMetadata } from "@/lib/seo";
 import { DevNote } from "@/components/DevNote";
 
 export const metadata = pageMetadata({
-  title: "Privacy",
+  title: "Privacy Notice",
   description: `How ${site.name}'s website handles personal information submitted through forms and collected through analytics.`,
   path: "/privacy",
 });
 
-const updated = "22 November 2026";
+const updated = "1 January 2027";
 
 export default function PrivacyPage() {
   return (
@@ -20,13 +20,9 @@ export default function PrivacyPage() {
           <p className="kicker mt-6 text-muted">Last updated {updated}</p>
         </div>
         <div className="lg:col-span-7 lg:col-start-6">
-          <p className="mb-10 border-l-2 border-accent bg-accent/10 p-4 text-[0.95rem] text-ink/85" role="note">
-            This notice is a plain-language starting point and is awaiting review. It should be checked against
-            applicable law — including India&apos;s Digital Personal Data Protection Act, 2023 — before public launch.
-          </p>
           <DevNote className="mb-10">
-            Have this page reviewed by a qualified adviser. Update it if you enable analytics, a newsletter or a booking
-            tool, and name the actual providers used.
+            Have this page reviewed by a qualified adviser against India&apos;s Digital Personal Data Protection Act, 2023.
+            Update it if you add a newsletter or a booking tool, and name the actual providers used.
           </DevNote>
           <div className="prose-km">
             <h2>Who this covers</h2>
@@ -48,7 +44,12 @@ export default function PrivacyPage() {
                 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">
                   Analytics opt-out browser add-on
                 </a>{" "}
-                or by blocking cookies in your browser.
+                or by blocking cookies in your browser. We also count successful enquiries and clicks on the WhatsApp
+                button. Your name, email address and message are never sent to Google Analytics.
+              </li>
+              <li>
+                <strong>WhatsApp.</strong> If you choose to chat on WhatsApp, we receive your phone number, profile name
+                and messages. WhatsApp handles that chat under its own privacy policy.
               </li>
             </ul>
             <h2>How it is used</h2>
@@ -64,8 +65,8 @@ export default function PrivacyPage() {
             </p>
             <h2>How long it is kept</h2>
             <p>
-              Enquiries are kept for as long as needed to respond and to maintain a record of the conversation, and are
-              then deleted. [Retention period to be confirmed.]
+              Enquiries are kept for as long as needed to respond and to maintain a record of the conversation. You can
+              ask for yours to be deleted at any time.
             </p>
             <h2>Your choices</h2>
             <p>

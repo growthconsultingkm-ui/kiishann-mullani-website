@@ -1,18 +1,19 @@
 import { site } from "@/site.config";
-import { activeSocials, contactFormConfigured, visibleVentures } from "@/lib/site";
+import { activeSocials, contactFormConfigured, visibleVentures, whatsappUrl } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { ContactForm } from "@/components/ContactForm";
 import { DevNote } from "@/components/DevNote";
 import { SectionLabel } from "@/components/SectionLabel";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 
 // Read contact-form credentials at request time, so adding them in the host's
 // secrets panel turns the form on without a rebuild.
 export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
-  title: "Contact",
+  title: "Contact a Business Growth Consultant in Mumbai",
   description:
-    "Get in touch with Kiishann Mullani about business growth and advisory work, speaking and workshops, brand collaborations or anything else.",
+    "Send Kiishann Mullani an enquiry or start a WhatsApp chat about growing your business, advisory work, speaking, workshops or brand collaborations.",
   path: "/contact",
 });
 
@@ -38,6 +39,13 @@ export default function ContactPage() {
               Tell me a little about what you&apos;re working on. I read every message personally and reply as soon as I
               can.
             </p>
+            {whatsappUrl && (
+              <WhatsAppLink
+                href={whatsappUrl}
+                placement="contact"
+                className="mt-8 border border-ink/80 text-ink hover:bg-ink hover:text-paper"
+              />
+            )}
 
             <ul className="mt-12 border-t border-ink/15">
               {reasons.map((r) => (
@@ -108,7 +116,7 @@ export default function ContactPage() {
                   </p>
                 ))}
               <DevNote>
-                Add a public email, booking link and social URLs in site.config.ts → contact / socials. Connect the form
+                Add a booking link and social URLs in site.config.ts → contact / socials. Connect the form
                 by setting GMAIL_APP_PASSWORD (see README); enquiries are emailed to contact.email via Gmail.
               </DevNote>
             </div>

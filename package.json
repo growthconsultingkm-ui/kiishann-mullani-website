@@ -2,12 +2,14 @@
   "name": "kiishann-mullani-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal brand website for Kiishann Mullani — growth strategy, marketing, practical AI and execution.",
+  "description": "Personal brand website for Kiishann Mullani — business growth consultant, marketing, practical AI and execution.",
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "node scripts/check-site.mjs"
   },
   "engines": {
     "node": ">=20.9.0"
@@ -28,5 +30,9 @@
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3"
   }
 }

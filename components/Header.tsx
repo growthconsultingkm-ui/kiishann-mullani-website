@@ -4,10 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
-import { navigation, site } from "@/site.config";
+import { site } from "@/site.config";
 import { KmMark } from "./KmMark";
 
-export function Header() {
+type NavItem = { label: string; href: string };
+
+export function Header({ navigation }: { navigation: readonly NavItem[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

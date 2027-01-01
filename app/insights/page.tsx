@@ -1,5 +1,4 @@
 import { getAllInsights } from "@/lib/insights";
-import { site } from "@/site.config";
 import { pageMetadata } from "@/lib/seo";
 import { CtaBand } from "@/components/CtaBand";
 import { DevNote } from "@/components/DevNote";
@@ -7,10 +6,12 @@ import { InsightsLibrary } from "@/components/InsightsLibrary";
 import { PageIntro } from "@/components/PageIntro";
 
 export const metadata = pageMetadata({
-  title: "Insights",
+  title: "Marketing and Business Growth Insights",
   description:
-    "Practical articles and videos on marketing, AI and automation, business growth, consumer psychology and execution — by Kiishann Mullani.",
+    "Practical articles by Kiishann Mullani on marketing, AI for small businesses, business growth, consumer psychology and getting the right work done.",
   path: "/insights",
+  // An empty library has nothing for search engines to index yet.
+  noindex: !getAllInsights().some((i) => i.status === "published"),
 });
 
 export default function InsightsPage() {
@@ -31,10 +32,10 @@ export default function InsightsPage() {
         }
       />
       <section className="wrap pb-24 md:pb-32" aria-label="Insights library">
-        {drafts > 0 && site.showDraftContent && (
+        {drafts > 0 && (
           <DevNote className="mb-6">
-            {drafts} of {insights.length} pieces are drafts awaiting Kiishann&apos;s review. Drafts are labelled on the
-            site and marked noindex. Set site.config.ts → showDraftContent to false to hide them before launch.
+            {drafts} of {insights.length} pieces are drafts. Drafts appear only here in development, never on the live
+            site. To publish one, set its status to published and its date to the publish date.
           </DevNote>
         )}
         <InsightsLibrary insights={insights} />

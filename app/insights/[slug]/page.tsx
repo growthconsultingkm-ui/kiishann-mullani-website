@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { categories, site } from "@/site.config";
 import { getAllInsights, getInsight, getRelated, youtubeId } from "@/lib/insights";
-import { absoluteUrl, formatDate } from "@/lib/site";
+import { absoluteUrl, formatDate, servicePath } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { ButtonLink } from "@/components/ButtonLink";
 import { InsightCard } from "@/components/InsightCard";
@@ -41,6 +41,8 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
   const related = getRelated(insight.slug, 3);
   const url = absoluteUrl(`/insights/${insight.slug}`);
   const short = categories.find((c) => c.slug === insight.category)?.short ?? "";
+  const service = site.services.find((s) => s.slug === insight.service);
+  const base = absoluteUrl("/").replace(/\/$/, "");
   const yt = youtubeId(insight.video);
 
   const schema = [
@@ -51,8 +53,13 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
       description: insight.summary,
       datePublished: insight.date,
       dateModified: insight.updated ?? insight.date,
-      author: { "@type": "Person", name: insight.author, url: absoluteUrl("/about") },
-      publisher: { "@type": "Person", name: site.name, url: absoluteUrl("/") },
+      author: { "@type": "Person", "@id": `${base}/#person`, name: insight.author, url: absoluteUrl("/about") },
+      publisher: {
+        "@type": "Organization",
+        "@id": `${base}/#business`,
+        name: site.business.name,
+        logo: { "@type": "ImageObject", url: absoluteUrl(site.business.logo) },
+      },
       mainEntityOfPage: url,
       image: `${url}/opengraph-image`,
       articleSection: insight.categoryName,
@@ -153,6 +160,19 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
           </aside>
           <div className="order-1 lg:order-2 lg:col-span-7">
             <div className="prose-km max-w-[68ch]" dangerouslySetInnerHTML={{ __html: insight.html }} />
+
+            {service && (
+              <aside className="mt-14 border-l-2 border-accent bg-white/60 p-6" aria-label="Related service">
+                <p className="kicker text-muted">Related service</p>
+                <p className="mt-3 text-lg leading-relaxed text-ink/80">{service.summary}</p>
+                <Link
+                  href={servicePath(service.slug)}
+                  className="mt-4 inline-block font-medium text-accent-deep underline underline-offset-4"
+                >
+                  See {service.name}
+                </Link>
+              </aside>
+            )}
 
             {/* Author bio */}
             <div className="mt-16 grid gap-6 border-t border-ink/15 pt-10 sm:grid-cols-[auto_1fr]">

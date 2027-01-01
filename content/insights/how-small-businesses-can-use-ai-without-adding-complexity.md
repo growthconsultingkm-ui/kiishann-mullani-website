@@ -5,6 +5,7 @@ category: ai-automation
 author: Kiishann Mullani
 date: 2026-11-22
 status: draft
+service: growth-strategy-sprint
 order: 2
 ---
 
@@ -39,11 +40,11 @@ If a use case doesn't save meaningful time after a few weeks, drop it without gu
 
 ### Proposal and email drafting
 
-Keep a short document with your services, your tone of voice and a few examples of past emails you were happy with. Give that context to an AI assistant along with the specifics of each new situation, and ask for a first draft. You still edit, but you start from 70% instead of a blank page.
+Keep a short document with your services, your tone of voice and a few examples of past emails you were happy with. Give that context to an AI assistant along with the specifics of each new situation, and ask for a first draft. You still edit, but you start from a solid draft instead of a blank page.
 
 ### Turning notes into actions
 
-After a client call or internal meeting, paste in your rough notes and ask for a clean summary, decisions made and next steps with owners. It's a small habit that dramatically improves follow-through.
+After a client call or internal meeting, paste in your rough notes and ask for a clean summary, decisions made and next steps with owners. It's a small habit that makes follow-through easier.
 
 ### Repurposing content
 
@@ -59,5 +60,3 @@ One well-thought-through article or video can become a LinkedIn post, a short-fo
 ## The real advantage
 
 The businesses that benefit most from AI won't be the ones using the most tools. They'll be the ones that are clear about where their time goes, choose a few high-value uses, and build them into steady habits. That's not a technology advantage. It's an operating advantage — and it's available to any business willing to think it through.
-
-*Draft — awaiting author review.*

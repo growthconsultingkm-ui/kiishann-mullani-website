@@ -1,5 +1,7 @@
 # QA report
 
+> This records the original November 2026 build. Since then, `npm run lint` and `npm test` cover the form, redirects, drafts, sitemap, links and metadata.
+
 Tested 22 November 2026 against a production build (`npm run build && npm run start`) in headless Chrome. Where noted, a development server and a build with dummy contact credentials were also used.
 
 ## Build

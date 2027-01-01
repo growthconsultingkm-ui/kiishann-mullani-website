@@ -5,6 +5,7 @@ category: marketing-branding
 author: Kiishann Mullani
 date: 2026-11-22
 status: draft
+service: marketing-brand-strategy
 order: 6
 ---
 
@@ -62,5 +63,3 @@ Don't try to fix everything at once. Start with the foundations, in this order:
 4. **Track where customers come from**, even if it's just a question on your enquiry form.
 
 Most marketing problems are solvable. The first step is to stop treating the symptoms one at a time and look at the system underneath.
-
-*Draft — awaiting author review.*

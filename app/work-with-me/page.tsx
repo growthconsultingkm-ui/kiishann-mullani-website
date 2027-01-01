@@ -1,38 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, Check, Minus } from "lucide-react";
+import { ArrowRight, Check, Minus } from "lucide-react";
 import { site } from "@/site.config";
-import { absoluteUrl } from "@/lib/site";
+import { servicePath } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { ButtonLink } from "@/components/ButtonLink";
 import { CtaBand } from "@/components/CtaBand";
 import { DevNote } from "@/components/DevNote";
-import { JsonLd } from "@/components/JsonLd";
+import { FaqList } from "@/components/FaqList";
 import { PageIntro } from "@/components/PageIntro";
 import { SectionLabel } from "@/components/SectionLabel";
 import desk from "@/public/images/stock/desk-golden-hour.jpg";
 
 export const metadata = pageMetadata({
-  title: "Work With Me",
+  title: "Business Growth Consulting Services",
   description:
-    "Growth Strategy Sprint, Growth Advisory and Marketing & Brand Strategy — strategic support for founders and owners who want clarity on what to do next.",
+    "Compare three ways to work with Kiishann Mullani: a Growth Strategy Sprint, ongoing Growth Advisory, or Marketing & Brand Strategy for your business.",
   path: "/work-with-me",
 });
-
-const detailLabels: Record<string, string> = {
-  duration: "Duration",
-  format: "Format",
-  cadence: "Cadence",
-  scope: "Scope",
-  availability: "Availability",
-  implementation: "Implementation",
-  fee: "Fee",
-  deliverables: "Deliverables",
-};
-
-function filledDetails(details: Record<string, string | readonly string[]>) {
-  return Object.entries(details).filter(([, v]) => (Array.isArray(v) ? v.length > 0 : String(v).trim() !== ""));
-}
 
 const goodFit = [
   "You own or run the business, or can make decisions about its direction",
@@ -72,17 +57,6 @@ const faqs = [
 ];
 
 export default function WorkWithMePage() {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-    url: absoluteUrl("/work-with-me"),
-  };
-
   return (
     <>
       <PageIntro
@@ -100,16 +74,16 @@ export default function WorkWithMePage() {
             {site.services.map((s) => (
               <Link
                 key={s.slug}
-                href={`#${s.slug}`}
+                href={servicePath(s.slug)}
                 className="group flex items-center justify-between gap-4 border-b border-ink/15 py-4"
               >
                 <span className="flex items-baseline gap-4">
                   <span className="kicker text-accent-deep">{s.number}</span>
                   <span className="text-lg font-medium group-hover:text-accent-deep">{s.name}</span>
                 </span>
-                <ArrowDown
+                <ArrowRight
                   aria-hidden
-                  className="size-4 text-ink/40 transition-transform group-hover:translate-y-0.5 group-hover:text-accent-deep"
+                  className="size-4 text-ink/40 transition-transform group-hover:translate-x-0.5 group-hover:text-accent-deep"
                 />
               </Link>
             ))}
@@ -129,73 +103,33 @@ export default function WorkWithMePage() {
       </div>
 
       {/* Services */}
-      {site.services.map((s, idx) => {
-        const details = filledDetails(s.details as Record<string, string | readonly string[]>);
-        const missing = Object.keys(s.details).filter((k) => !details.some(([d]) => d === k));
-        return (
-          <section
-            key={s.slug}
-            id={s.slug}
-            aria-labelledby={`${s.slug}-title`}
-            className={idx === 0 ? "" : "border-t border-ink/10"}
-          >
-            <div className="wrap grid gap-12 py-24 md:py-28 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <div className="lg:sticky lg:top-28">
-                  <SectionLabel index={s.number}>Service</SectionLabel>
-                  <h2 id={`${s.slug}-title`} className="display-lg mt-6">
-                    {s.name}
-                  </h2>
-                  <p className="mt-6 max-w-md text-xl leading-snug text-ink/80">{s.summary}</p>
-                  <div className="mt-8">
-                    <ButtonLink href="/contact?type=growth">{s.cta}</ButtonLink>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid gap-12 lg:col-span-6 lg:col-start-7">
-                <Block title="Who it's for">
-                  <List items={s.forWho} />
-                </Block>
-                <Block title="Problems it addresses">
-                  <List items={s.problems} />
-                </Block>
-                <Block title="How it works">
-                  <p className="text-lg leading-relaxed text-ink/80">{s.approach}</p>
-                </Block>
-                <Block title="Scope, timing & fee">
-                  {details.length > 0 ? (
-                    <dl className="border-t border-ink/15">
-                      {details.map(([k, v]) => (
-                        <div key={k} className="grid gap-1 border-b border-ink/15 py-3 sm:grid-cols-3">
-                          <dt className="kicker pt-1 text-muted">{detailLabels[k] ?? k}</dt>
-                          <dd className="sm:col-span-2">
-                            {Array.isArray(v) ? <List items={v as readonly string[]} /> : String(v)}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  ) : (
-                    <p className="text-lg leading-relaxed text-ink/80">
-                      Scope, timing and fee are agreed together after our first conversation, and confirmed in writing
-                      before any work begins.
-                    </p>
-                  )}
-                  {missing.length > 0 && (
-                    <DevNote className="mt-4">
-                      Not yet confirmed for this service: {missing.join(", ")}. Fill these in site.config.ts → services
-                      only when final.
-                    </DevNote>
-                  )}
-                </Block>
-                <Block title="What it doesn't include">
-                  <List items={s.notIncluded} negative />
-                </Block>
-              </div>
-            </div>
-          </section>
-        );
-      })}
+      <section aria-labelledby="services-title">
+        <div className="wrap py-24 md:py-28">
+          <h2 id="services-title" className="display-lg max-w-[18ch]">
+            Three ways to work together.
+          </h2>
+          <div className="mt-14 grid gap-px bg-ink/15 md:grid-cols-3">
+            {site.services.map((s) => (
+              <article
+                key={s.slug}
+                id={s.slug}
+                className="group relative flex scroll-mt-28 flex-col bg-paper pb-10 pt-8 md:px-8 md:first:pl-0 md:last:pr-0"
+              >
+                <span className="kicker text-accent-deep">{s.number}</span>
+                <h3 className="mt-6 text-[1.75rem] font-semibold leading-tight">{s.name}</h3>
+                <p className="mt-4 flex-1 text-ink/75">{s.summary}</p>
+                <Link
+                  href={servicePath(s.slug)}
+                  className="mt-6 inline-flex items-center gap-2 font-medium after:absolute after:inset-0 group-hover:text-accent-deep"
+                >
+                  See how it works<span className="sr-only">: {s.name}</span>
+                  <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Secondary pathway for individuals (only when approved) */}
       {site.claritySession.enabled ? (
@@ -232,7 +166,7 @@ export default function WorkWithMePage() {
         <div className="wrap py-24 md:py-32">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-3">
-              <SectionLabel tone="dark" index="04">
+              <SectionLabel tone="dark" index="02">
                 Fit
               </SectionLabel>
             </div>
@@ -272,7 +206,7 @@ export default function WorkWithMePage() {
         <div className="wrap py-24 md:py-32">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-3">
-              <SectionLabel index="05">How it starts</SectionLabel>
+              <SectionLabel index="03">How it starts</SectionLabel>
             </div>
             <h2 id="process-title" className="display-lg max-w-[18ch] lg:col-span-9" data-reveal>
               Three steps before any work begins.
@@ -299,52 +233,18 @@ export default function WorkWithMePage() {
       <section className="border-t border-ink/10" aria-labelledby="faq-title">
         <div className="wrap grid gap-12 py-24 md:py-32 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionLabel index="06">Questions</SectionLabel>
+            <SectionLabel index="04">Questions</SectionLabel>
             <h2 id="faq-title" className="display-lg mt-6">
               Common questions
             </h2>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
-            {faqs.map((f) => (
-              <details key={f.q} className="group border-t border-ink/15 py-6 last:border-b">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl font-medium [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <span aria-hidden className="relative size-4 shrink-0">
-                    <span className="absolute left-0 top-1/2 h-[1.5px] w-4 -translate-y-1/2 bg-ink" />
-                    <span className="absolute left-1/2 top-0 h-4 w-[1.5px] -translate-x-1/2 bg-ink transition-transform group-open:rotate-90 group-open:opacity-0" />
-                  </span>
-                </summary>
-                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink/75">{f.a}</p>
-              </details>
-            ))}
+            <FaqList faqs={faqs} />
           </div>
         </div>
       </section>
 
       <CtaBand />
-      <JsonLd data={faqSchema} />
     </>
-  );
-}
-
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div data-reveal>
-      <h3 className="kicker mb-5 text-muted">{title}</h3>
-      {children}
-    </div>
-  );
-}
-
-function List({ items, negative }: { items: readonly string[]; negative?: boolean }) {
-  return (
-    <ul className="space-y-3">
-      {items.map((item) => (
-        <li key={item} className="flex gap-3 text-lg leading-snug text-ink/85">
-          <span aria-hidden className={`mt-[0.7em] h-[1.5px] w-4 shrink-0 ${negative ? "bg-ink/35" : "bg-accent"}`} />
-          {item}
-        </li>
-      ))}
-    </ul>
   );
 }

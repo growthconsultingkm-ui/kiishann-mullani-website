@@ -9,6 +9,7 @@ category: marketing-branding
 author: Kiishann Mullani
 date: 2026-12-01          # publish date (YYYY-MM-DD)
 # updated: 2027-01-15     # optional — last meaningful update
+# service: growth-advisory # optional — slug of the service page to link to
 status: draft             # change to "published" once reviewed
 # format: video           # optional — for a video post
 # video: https://www.youtube.com/watch?v=XXXXXXXXXXX

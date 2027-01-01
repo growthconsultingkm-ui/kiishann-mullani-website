@@ -5,6 +5,7 @@ category: consumer-psychology
 author: Kiishann Mullani
 date: 2026-11-22
 status: draft
+service: marketing-brand-strategy
 order: 3
 ---
 
@@ -24,7 +25,7 @@ You can't be chosen if you aren't considered. Researchers at the Ehrenberg-Bass 
 
 ### 2. "Which option feels safest?"
 
-People are generally more motivated to avoid a bad decision than to make a perfect one. Familiarity, reviews, recommendations from people they trust, clear guarantees and professional presentation all reduce perceived risk. Often the brand that wins isn't the best — it's the one that feels least likely to disappoint.
+Many people would rather avoid a bad decision than hold out for a perfect one. Familiarity, reviews, recommendations from people they trust, clear guarantees and professional presentation all reduce perceived risk. Often the brand that wins isn't the best — it's the one that feels least likely to disappoint.
 
 ### 3. "Which option is easiest?"
 
@@ -46,4 +47,4 @@ Friction kills decisions. A confusing price, a long form, a slow reply, an uncle
 
 Next time you're planning a campaign, add one question to the brief: *in the moment this customer is deciding, what will make us come to mind, feel safe and be easy to choose?* If the campaign doesn't help with at least one of those, it's worth rethinking.
 
-*Draft — awaiting author review. Sources referenced: Daniel Kahneman, "Thinking, Fast and Slow" (2011); Byron Sharp, "How Brands Grow" (2010).*
+*Sources referenced: Daniel Kahneman, "Thinking, Fast and Slow" (2011); Byron Sharp, "How Brands Grow" (2010).*

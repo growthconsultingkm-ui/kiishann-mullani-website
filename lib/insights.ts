@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
 import { categories, site, type CategorySlug } from "@/site.config";
+import { isDev } from "@/lib/site";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "insights");
 
@@ -20,6 +21,8 @@ export type InsightMeta = {
   video?: string;
   readingMinutes: number;
   order: number;
+  /** Slug of the service page this article links to. */
+  service?: string;
 };
 
 export type Insight = InsightMeta & { html: string };
@@ -67,6 +70,7 @@ function parseFile(file: string): Insight {
     video: data.video ? String(data.video) : undefined,
     readingMinutes: readingMinutes(content),
     order: Number(data.order ?? 999),
+    service: site.services.some((s) => s.slug === data.service) ? String(data.service) : undefined,
     html: marked.parse(content, { async: false }) as string,
   };
 }
@@ -82,14 +86,26 @@ function loadAll(): Insight[] {
   return cache;
 }
 
+/** Drafts can be previewed with `npm run dev`. Production builds contain published articles only. */
 function visible(i: Insight) {
-  return i.status === "published" || site.showDraftContent;
+  return i.status === "published" || isDev;
 }
 
 export function getAllInsights(): InsightMeta[] {
   return loadAll()
     .filter(visible)
     .map(({ html: _html, ...meta }) => meta);
+}
+
+export const hasInsights = () => loadAll().some(visible);
+
+/** Date (YYYY-MM-DD) the newest published article appeared or changed. */
+export function latestInsightDate(): string | undefined {
+  return loadAll()
+    .filter((i) => i.status === "published")
+    .map((i) => i.updated ?? i.date)
+    .sort()
+    .at(-1);
 }
 
 export function getInsight(slug: string): Insight | undefined {
