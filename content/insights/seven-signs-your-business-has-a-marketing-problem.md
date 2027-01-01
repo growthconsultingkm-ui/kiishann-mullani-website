@@ -3,8 +3,8 @@ title: "Seven signs your business has a marketing problem"
 summary: "Marketing problems rarely announce themselves. They show up as quieter symptoms — uneven months, price pressure, customers who can't explain what you do."
 category: marketing-branding
 author: Kiishann Mullani
-date: 2026-11-22
-status: draft
+date: 2027-01-01
+status: published
 service: marketing-brand-strategy
 order: 6
 ---

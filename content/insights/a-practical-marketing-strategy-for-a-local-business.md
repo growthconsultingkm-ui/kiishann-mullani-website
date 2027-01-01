@@ -3,8 +3,8 @@ title: "A practical marketing strategy for a local business"
 summary: "Local businesses don't need complicated marketing. They need to be easy to find, easy to trust and easy to choose — consistently, in the places nearby customers already look."
 category: marketing-branding
 author: Kiishann Mullani
-date: 2026-11-22
-status: draft
+date: 2027-01-01
+status: published
 service: marketing-brand-strategy
 order: 8
 ---

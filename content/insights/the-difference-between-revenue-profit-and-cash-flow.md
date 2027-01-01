@@ -3,8 +3,8 @@ title: "The difference between revenue, profit and cash flow"
 summary: "A business can grow revenue, report a profit and still run out of money. Understanding the difference between these three numbers is one of the most useful things an owner can do."
 category: business-growth
 author: Kiishann Mullani
-date: 2026-11-22
-status: draft
+date: 2027-01-01
+status: published
 service: growth-advisory
 order: 7
 ---

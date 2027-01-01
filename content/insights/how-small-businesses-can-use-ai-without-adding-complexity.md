@@ -3,8 +3,8 @@ title: "How small businesses can use AI without adding complexity"
 summary: "Most small businesses don't need an AI strategy. They need two or three well-chosen uses that save real time — and the discipline to stop there."
 category: ai-automation
 author: Kiishann Mullani
-date: 2026-11-22
-status: draft
+date: 2027-01-01
+status: published
 service: growth-strategy-sprint
 order: 2
 ---

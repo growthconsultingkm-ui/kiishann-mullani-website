@@ -3,8 +3,8 @@ title: "How to identify the real bottleneck in a growing business"
 summary: "Every business has one constraint that limits growth more than anything else. Improving anything other than that constraint feels productive — and changes very little."
 category: business-growth
 author: Kiishann Mullani
-date: 2026-11-22
-status: draft
+date: 2027-01-01
+status: published
 service: growth-strategy-sprint
 order: 4
 ---
