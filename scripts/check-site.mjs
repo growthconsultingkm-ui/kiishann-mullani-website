@@ -11,6 +11,7 @@ const PORT = 3211;
 const PORT_OFF = 3212; // same site without a mail password
 const SMTP = 3225;
 const LIVE = "https://kmgrowth.in";
+const PAGE_CACHE = ".next/server/route-cache";
 let failures = 0;
 const check = (name, ok, detail = "") => {
   if (!ok) failures++;
@@ -230,12 +231,16 @@ async function pagesAndArticles() {
 const servers = [];
 try {
   await new Promise((r) => smtp.listen(SMTP, "127.0.0.1", r));
+  // Leftover from an earlier release: the site must remove it when it starts.
+  fs.mkdirSync(PAGE_CACHE, { recursive: true });
+  fs.writeFileSync(`${PAGE_CACHE}/old-release.html`, "old");
   servers.push(
     start(PORT, { GMAIL_APP_PASSWORD: "test", SMTP_HOST: "127.0.0.1", SMTP_PORT: String(SMTP), NEXT_PUBLIC_SITE_URL: "" }),
     start(PORT_OFF, { GMAIL_APP_PASSWORD: "", NEXT_PUBLIC_SITE_URL: "" }),
   );
   await Promise.all([ready(PORT), ready(PORT_OFF)]);
   await Promise.all([contactForm(), redirects(), pagesAndArticles()]);
+  check("pages saved by an earlier release are removed, none saved since", !fs.existsSync(PAGE_CACHE));
 } finally {
   servers.forEach((s) => s.kill());
   smtp.close();

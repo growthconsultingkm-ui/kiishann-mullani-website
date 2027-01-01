@@ -137,7 +137,11 @@ Page dates are set by hand in `app/sitemap.ts`. Change a date only when that pag
 
 ## 4. Deploy
 
-The live site runs on GoDaddy Node.js Hosting, connected to the GitHub `main` branch: push, then **Update Preview**, check it, then **Publish to Live**. Environment variables are under **Manage Secrets**. To use Vercel instead:
+The live site runs on GoDaddy Node.js Hosting, connected to the GitHub `main` branch: push, then **Update Preview**, check it, then **Publish to Live**. Environment variables are under **Manage Secrets**.
+
+Each start of the live site clears Next.js's saved pages (`.next/server/route-cache`), so a release never shows pages from an older one. This is set in `next.config.ts`; `npm test` checks it. If a live page looks old after publishing, use **Restart Published App**.
+
+To use Vercel instead:
 
 1. Create a GitHub repository and upload this folder (without `node_modules` and `.next`, which `.gitignore` already excludes).
 2. Go to <https://vercel.com>, choose **Add New → Project** and import the repository. Vercel detects Next.js automatically.

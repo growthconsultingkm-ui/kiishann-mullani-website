@@ -1,4 +1,7 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_SERVER } from "next/constants";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -26,6 +29,8 @@ const isWww = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Pages only change with a release, so don't save served copies to disk (see below).
+  experimental: { isrFlushToDisk: false },
   // GoDaddy Node.js Hosting serves private previews from *.airoapp.ai in dev mode.
   allowedDevOrigins: ["**.airoapp.ai"],
   images: {
@@ -46,4 +51,15 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/**
+ * Start every release with a fresh page cache.
+ * Next.js saves served pages in .next/server/route-cache and prefers them to newly
+ * built ones. The folder isn't tied to a build, so if the host copies a new release
+ * over the old one, old pages keep being served. It only holds copies of build output.
+ */
+export default function config(phase: string): NextConfig {
+  if (phase === PHASE_PRODUCTION_SERVER) {
+    fs.rmSync(path.join(process.cwd(), ".next", "server", "route-cache"), { recursive: true, force: true });
+  }
+  return nextConfig;
+}
