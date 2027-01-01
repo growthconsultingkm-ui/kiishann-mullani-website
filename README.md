@@ -88,9 +88,9 @@ Copy `.env.example` to `.env.local` for local use, and add the same variables in
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Final domain, e.g. `https://www.yourdomain.com`. Used for canonical URLs, sitemap and social previews. **Set this before launch.** |
-| `RESEND_API_KEY` | **Required for the contact form.** Resend API key (server-side only) |
-| `CONTACT_TO_EMAIL` | Optional. Inbox for enquiries — defaults to `site.config.ts → contact.email` |
-| `CONTACT_FROM_EMAIL` | Optional. Sender on a domain verified in Resend, e.g. `KM Growth <hello@kmgrowth.in>` — defaults to `onboarding@resend.dev` |
+| `GMAIL_APP_PASSWORD` | **Required for the contact form.** 16-character Google App Password for the sending Gmail account (server-side only) |
+| `GMAIL_USER` | Optional. Gmail account that sends — defaults to `site.config.ts → contact.email` |
+| `CONTACT_TO_EMAIL` | Optional. Inbox for enquiries — defaults to the same Gmail address |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional. Overrides the GA4 ID set in `site.config.ts → analytics` (already `G-VB2WTS2LCT`). |
 | `NEXT_PUBLIC_GSC_VERIFICATION` | Optional Google Search Console HTML-tag token |
 
@@ -98,16 +98,16 @@ Copy `.env.example` to `.env.local` for local use, and add the same variables in
 
 The form validates input in the browser **and** on the server, has spam protection (hidden honeypot, minimum fill time, per-IP rate limit), and is **clearly marked "awaiting setup"** until delivery is configured. It never pretends to send.
 
-Every enquiry is emailed to `site.config.ts → contact.email` (growthconsultingkm@gmail.com), with the visitor's address as reply-to, so you can answer straight from Gmail.
+Every enquiry is sent through Gmail (SMTP, via Nodemailer) from growthconsultingkm@gmail.com to itself, with the visitor's address as Reply-To, so you can answer straight from Gmail. No third-party email service is involved.
 
-1. Create a free account at <https://resend.com> **signed up with growthconsultingkm@gmail.com**. Until a domain is verified, Resend's shared sender only delivers to the account's own email.
-2. Create an API key (API Keys → Create, "Sending access").
-3. Add `RESEND_API_KEY` in your host's environment variables, then restart or redeploy.
-4. Send a test enquiry from the live site and check Gmail, including Spam the first time (mark it "Not spam").
+1. Sign in to growthconsultingkm@gmail.com and turn on **2-Step Verification** (Google Account → Security).
+2. Create an **App Password**: <https://myaccount.google.com/apppasswords> → name it "Website" → copy the 16-character code.
+3. Add `GMAIL_APP_PASSWORD` (that code) in your host's environment variables, then restart or redeploy.
+4. Send a test enquiry from the live site and check the Gmail inbox.
 
-Recommended later: verify `kmgrowth.in` in Resend (Domains → add its DNS records in GoDaddy), then set `CONTACT_FROM_EMAIL="KM Growth <hello@kmgrowth.in>"` for better inbox placement.
+Never use the normal Gmail password here. If the App Password leaks, revoke it on the same page and create a new one. Gmail allows roughly 500 messages a day, which is plenty for a contact form.
 
-Until the key is set, the form is marked "awaiting setup" and points visitors to the email address instead.
+Until the password is set, the form is marked "awaiting setup" and points visitors to the email address instead.
 
 ### Newsletter
 
@@ -140,7 +140,7 @@ Any Node.js host that runs `npm run build && npm run start` also works (Netlify,
 
 ```
 app/                     Pages (App Router), API route, sitemap, robots, OG images, icons
-  api/contact/route.ts   Contact form endpoint (validation, spam protection, Resend delivery)
+  api/contact/route.ts   Contact form endpoint (validation, spam protection, Gmail delivery)
   insights/[slug]/       Article template + per-article social image
 components/              Reusable UI (Header, Footer, Portrait, InsightsLibrary, ContactForm…)
 content/insights/        Articles in Markdown (_TEMPLATE.md shows the format)
@@ -163,7 +163,7 @@ Also in this folder: `DESIGN_RATIONALE.md` (creative strategy and reference note
 - [ ] Confirm service scope, duration, fee and availability (or keep them enquiry-based)
 - [ ] Review, edit and publish (or hide) each draft article
 - [ ] Decide whether NuraFlow Digital and Kirvon appear, and how the relationship is described
-- [ ] Connect the contact form (Resend) and send a test enquiry
+- [ ] Connect the contact form (Gmail App Password) and send a test enquiry
 - [ ] Connect a newsletter provider (optional)
 - [ ] Have the Privacy page reviewed; update it for analytics or newsletter tools
 - [ ] Set `NEXT_PUBLIC_SITE_URL` to the final domain

@@ -33,7 +33,7 @@ Inspected at **375, 768, 1024 and 1440 px** on Home, About, Work With Me, Insigh
 | Contact (dummy credentials): client validation, error summary receives focus, field errors linked | ✅ |
 | Contact (dummy credentials): delivery failure shows an honest error message | ✅ |
 | API: valid request but not configured → 503 `not_configured`; invalid → 422; honeypot/too-fast → silently accepted, nothing sent; rate limit 5 per 10 min per IP | ✅ |
-| API: real delivery via Resend | ⚠️ **Not tested.** Needs real credentials (see README §3) |
+| API: real delivery via Gmail SMTP | ⚠️ **Not tested.** Needs real credentials (see README §3) |
 | Share buttons (LinkedIn, X, WhatsApp, copy link) | ✅ Correct share URLs; copy uses the Clipboard API |
 | Marquee pause/play button | ✅ |
 | Skip-to-content link is the first Tab stop | ✅ |

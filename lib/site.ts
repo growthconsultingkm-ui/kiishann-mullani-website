@@ -21,18 +21,17 @@ export const activeSocials = site.socials.filter((s) => s.url.trim() !== "");
 export const visibleVentures = site.ventures.filter((v) => v.show);
 
 /**
- * Contact-form delivery settings. Only RESEND_API_KEY is required:
- * - Enquiries go to CONTACT_TO_EMAIL, or the public email in site.config.ts.
- * - The sender defaults to Resend's shared address, which delivers only to the
- *   email the Resend account was created with — so sign up to Resend with the
- *   same Gmail address. Once kmgrowth.in is verified in Resend, set
- *   CONTACT_FROM_EMAIL (e.g. "KM Growth <hello@kmgrowth.in>") for better deliverability.
+ * Contact-form delivery via Gmail SMTP.
+ * - GMAIL_USER: the Gmail account that sends (defaults to contact.email in site.config.ts).
+ * - GMAIL_APP_PASSWORD: a 16-character Google App Password (needs 2-Step Verification).
+ * - CONTACT_TO_EMAIL: optional inbox for enquiries (defaults to the same Gmail address).
  */
 export function getContactDelivery() {
-  const apiKey = process.env.RESEND_API_KEY?.trim() ?? "";
-  const to = process.env.CONTACT_TO_EMAIL?.trim() || site.contact.email;
-  const from = process.env.CONTACT_FROM_EMAIL?.trim() || "KM Growth Website <onboarding@resend.dev>";
-  return { apiKey, to, from, configured: Boolean(apiKey && to) };
+  const user = process.env.GMAIL_USER?.trim() || site.contact.email;
+  // Google shows app passwords in groups of four; spaces are not part of the password.
+  const pass = (process.env.GMAIL_APP_PASSWORD ?? "").replace(/\s+/g, "");
+  const to = process.env.CONTACT_TO_EMAIL?.trim() || user;
+  return { user, pass, to, configured: Boolean(user && pass && to) };
 }
 
 export const contactFormConfigured = getContactDelivery().configured;

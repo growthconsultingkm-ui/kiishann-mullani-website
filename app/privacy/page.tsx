@@ -59,7 +59,7 @@ export default function PrivacyPage() {
             <h2>Service providers</h2>
             <p>
               The website uses trusted providers that process data on the site owner&apos;s behalf: GoDaddy (website
-              hosting), Resend (delivering contact-form messages by email, once enabled) and Google Analytics (measuring
+              hosting), Google Gmail (delivering contact-form messages by email) and Google Analytics (measuring
               site usage).
             </p>
             <h2>How long it is kept</h2>

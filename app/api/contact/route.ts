@@ -1,15 +1,19 @@
 import { NextResponse } from "next/server";
 import { enquiryTypes } from "@/site.config";
+import nodemailer from "nodemailer";
 import { getContactDelivery } from "@/lib/site";
 
 /**
  * Contact form endpoint.
  * - Validates and sanitises everything on the server.
  * - Spam protection: honeypot field, minimum fill time, per-IP rate limit.
- * - Delivers via Resend's REST API to the site's contact email (see
- *   getContactDelivery) once RESEND_API_KEY is set. Otherwise it answers 503
- *   "not configured" — it never pretends a message was sent.
+ * - Delivers through Gmail SMTP to the site's contact email (see
+ *   getContactDelivery) once GMAIL_APP_PASSWORD is set. Otherwise it answers
+ *   503 "not configured" — it never pretends a message was sent.
  */
+
+// Nodemailer needs Node's net/tls modules, so this route never runs on the edge.
+export const runtime = "nodejs";
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -55,9 +59,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const name = clean(body.name, 100);
+  // Single-line fields: these reach email headers (Subject, Reply-To).
+  const oneLine = (v: string) => v.replace(/\s+/g, " ");
+  const name = oneLine(clean(body.name, 100));
   const email = clean(body.email, 200);
-  const organisation = clean(body.organisation, 150);
+  const organisation = oneLine(clean(body.organisation, 150));
   const type = clean(body.type, 40);
   const message = clean(body.message, 5000);
   const consent = body.consent === true;
@@ -72,7 +78,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: `Please check: ${errors.join(", ")}.` }, { status: 422 });
   }
 
-  const { apiKey, to, from, configured } = getContactDelivery();
+  const { user, pass, to, configured } = getContactDelivery();
   if (!configured) {
     return NextResponse.json(
       {
@@ -97,24 +103,23 @@ export async function POST(req: Request) {
   ].join("\n");
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: email,
-        subject: `Website enquiry — ${typeLabel} — ${name}`.slice(0, 150),
-        text,
-      }),
+    const transporter = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: { user, pass },
+      // No attachments or remote content are ever sent from this form.
+      disableFileAccess: true,
+      disableUrlAccess: true,
     });
-    if (!res.ok) {
-      console.error("Contact delivery failed", res.status, await res.text().catch(() => ""));
-      return NextResponse.json(
-        { ok: false, error: "Your message couldn't be delivered. Please try again shortly." },
-        { status: 502 },
-      );
-    }
+    await transporter.sendMail({
+      // Gmail only sends as the authenticated account; the visitor goes in Reply-To.
+      from: { name: "KM Growth Website", address: user },
+      to,
+      replyTo: { name, address: email },
+      subject: `Website enquiry — ${typeLabel} — ${name}`.slice(0, 150),
+      text,
+    });
   } catch (err) {
     console.error("Contact delivery error", err);
     return NextResponse.json(
